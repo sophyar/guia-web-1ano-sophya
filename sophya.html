@@ -1,0 +1,462 @@
+/assets()
+/css
+  └── styles.css
+/js
+  └── app.js
+index.html
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Profissional de Desenvolvimento Web</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter&family=Poppins:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">Guia Web</h1>
+    <nav class="nav" aria-label="Menu principal">
+      <button class="nav-toggle" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">☰</button>
+      <ul id="menu" class="nav-menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="tecnologias.html">Tecnologias</a></li>
+        <li><a href="boas-praticas.html">Boas Práticas</a></li>
+        <li><a href="fluxo.html">Fluxo</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><button id="theme-toggle" aria-label="Alternar tema">🌙</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section class="hero">
+      <h2>Seu guia completo para dominar o desenvolvimento web.</h2>
+      <a href="tecnologias.html" class="btn">Começar</a>
+    </section>
+
+    <section class="cards">
+      <h3>O que é HTML, CSS e JS?</h3>
+      <div class="card-container">
+        <article class="card">
+          <h4>HTML</h4>
+          <p>Estrutura da página. Define títulos, parágrafos, imagens, etc.</p>
+          <pre><code>&lt;h1&gt;Olá Mundo&lt;/h1&gt;</code></pre>
+          <p><strong>Usar quando:</strong> estruturar o conteúdo da web.</p>
+        </article>
+        <article class="card">
+          <h4>CSS</h4>
+          <p>Estiliza o HTML. Define cores, fontes, espaçamentos.</p>
+          <pre><code>h1 { color: blue; }</code></pre>
+          <p><strong>Usar quando:</strong> personalizar visual.</p>
+        </article>
+        <article class="card">
+          <h4>JavaScript</h4>
+          <p>Adiciona interatividade. Manipula eventos, DOM, etc.</p>
+          <pre><code>document.querySelector('h1').textContent = 'Olá!';</code></pre>
+          <p><strong>Usar quando:</strong> precisar de lógica e interações.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Guia Web. Feito para fins educativos.</p>
+    <nav aria-label="Links de rodapé">
+      <a href="boas-praticas.html">Boas práticas</a> |
+      <a href="fluxo.html">Fluxo</a> |
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
+:root {
+  --color-primary: #2563EB;
+  --color-secondary: #10B981;
+  --color-text: #111827;
+  --color-bg: #F3F4F6;
+  --color-border: #E5E7EB;
+
+  --font-title: 'Poppins', sans-serif;
+  --font-text: 'Inter', sans-serif;
+}
+
+[data-theme="dark"] {
+  --color-text: #F3F4F6;
+  --color-bg: #111827;
+  --color-border: #374151;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-text);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+header.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 1000;
+}
+
+.logo {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  color: var(--color-primary);
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.hero {
+  margin-top: 6rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-secondary);
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.cards {
+  padding: 2rem;
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.card {
+  flex: 1 1 250px;
+  background-color: white;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1rem;
+  max-width: 300px;
+}
+
+[data-theme="dark"] .card {
+  background-color: #1f2937;
+}
+
+footer.footer {
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: inline-block;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+  }
+
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    background-color: var(--color-bg);
+    position: absolute;
+    top: 100%;
+    right: 0;
+    border: 1px solid var(--color-border);
+    padding: 1rem;
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const navToggle = document.querySelector('.nav-toggle');
+  const navMenu = document.getElementById('menu');
+
+  if (navToggle && navMenu) {
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true' || false;
+      navMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', !expanded);
+    });
+  }
+
+  // Tema claro/escuro
+  const themeToggle = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+
+  function setTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      setTheme(newTheme);
+    });
+  }
+
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  setTheme(savedTheme);
+});
+
+  └── styles.css
+/js
+  └── app.js
+  └── tecnologias.js ← novo
+index.html
+tecnologias.html ← novo
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tecnologias Web | Guia Profissional</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter&family=Poppins:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">Guia Web</h1>
+    <nav class="nav" aria-label="Menu principal">
+      <button class="nav-toggle" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">☰</button>
+      <ul id="menu" class="nav-menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="tecnologias.html">Tecnologias</a></li>
+        <li><a href="boas-praticas.html">Boas Práticas</a></li>
+        <li><a href="fluxo.html">Fluxo</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><button id="theme-toggle" aria-label="Alternar tema">🌙</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section class="tech-section">
+      <h2>Panorama de Tecnologias Web</h2>
+
+      <div class="controls">
+        <input type="text" id="search" placeholder="Buscar tecnologia..." aria-label="Buscar tecnologia" />
+
+        <div class="filters" role="group" aria-label="Filtros por categoria">
+          <button data-filter="all" aria-pressed="true">Todas</button>
+          <button data-filter="frontend">Front-end</button>
+          <button data-filter="backend">Back-end</button>
+          <button data-filter="database">Banco de Dados</button>
+          <button data-filter="devops">DevOps</button>
+          <button data-filter="test">Testes</button>
+        </div>
+
+        <button id="exportCSV">📄 Exportar CSV</button>
+      </div>
+
+      <div id="tech-cards" class="card-container tech-grid" aria-live="polite">
+        <!-- Cards gerados via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de detalhes -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button id="closeModal" aria-label="Fechar modal">✖</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalSummary"></p>
+      <ul id="modalBullets"></ul>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 Guia Web. Feito para fins educativos.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/tecnologias.js"></script>
+</body>const techs = [
+  {
+    name: "React",
+    category: "frontend",
+    level: "intermediário",
+    use: "Construção de interfaces reativas.",
+    pros: ["Componentes reutilizáveis", "Grande comunidade"],
+    cons: ["Curva de aprendizado", "JSX confuso"],
+    avoid: "Projetos muito simples",
+    link: "https://reactjs.org",
+    choose: ["Projetos com SPA", "Grande comunidade", "Reutilização alta"]
+  },
+  {
+    name: "Node.js",
+    category: "backend",
+    level: "intermediário",
+    use: "Executa JS no servidor.",
+    pros: ["Alta performance", "Ecossistema rico"],
+    cons: ["Callback hell", "Menor segurança nativa"],
+    avoid: "Apps críticos em segurança",
+    link: "https://nodejs.org",
+    choose: ["Desenvolvedores JS", "Apps em tempo real", "Startups ágeis"]
+  },
+  {
+    name: "MongoDB",
+    category: "database",
+    level: "intermediário",
+    use: "Banco de dados NoSQL orientado a documentos.",
+    pros: ["Flexível", "Escalável"],
+    cons: ["Menor integridade", "Joins limitados"],
+    avoid: "Dados altamente relacionais",
+    link: "https://mongodb.com",
+    choose: ["Apps flexíveis", "Startups", "Prototipagem rápida"]
+  },
+  {
+    name: "Docker",
+    category: "devops",
+    level: "avançado",
+    use: "Empacotamento de aplicações em containers.",
+    pros: ["Isolamento", "Consistência"],
+    cons: ["Curva de aprendizado", "Overhead inicial"],
+    avoid: "Projetos muito pequenos",
+    link: "https://www.docker.com",
+    choose: ["Ambientes consistentes", "DevOps moderno", "Microserviços"]
+  },
+  {
+    name: "Jest",
+    category: "test",
+    level: "intermediário",
+    use: "Testes unitários em JS.",
+    pros: ["Simples de usar", "Cobertura embutida"],
+    cons: ["Pouca flexibilidade", "Não para testes end-to-end"],
+    avoid: "Testes complexos de UI",
+    link: "https://jestjs.io",
+    choose: ["Testes rápidos", "Projetos JS", "Cobertura automática"]
+  },
+  // Adicione mais tecnologias conforme quiser...
+];
+
+const cardsContainer = document.getElementById('tech-cards');
+const searchInput = document.getElementById('search');
+const filterButtons = document.querySelectorAll('.filters button');
+const exportBtn = document.getElementById('exportCSV');
+
+let currentFilter = localStorage.getItem('lastFilter') || 'all';
+
+// Acessibilidade de filtro
+filterButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterButtons.forEach(b => b.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed', 'true');
+    currentFilter = btn.dataset.filter;
+    localStorage.setItem('lastFilter', currentFilter);
+    renderCards();
+  });
+});
+
+searchInput.addEventListener('input', renderCards);
+
+function renderCards() {
+  const search = searchInput.value.toLowerCase();
+  cardsContainer.innerHTML = '';
+
+  const filtered = techs.filter(tech => {
+    const matchFilter = currentFilter === 'all' || tech.category === currentFilter;
+    const matchSearch = tech.name.toLowerCase().includes(search);
+    return matchFilter && matchSearch;
+  });
+
+  if (filtered.length === 0) {
+    cardsContainer.innerHTML = '<p>Nenhuma tecnologia encontrada.</p>';
+    return;
+  }
+
+  filtered.forEach(tech => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <h4>${tech.name} <span class="badge">${tech.level}</span></h4>
+      <p><strong>Uso:</strong> ${tech.use}</p>
+      <p><strong>Prós:</strong> ${tech.pros.join(', ')}</p>
+      <p><strong>Contras:</strong> ${tech.cons.join(', ')}</p>
+      <button class="modal-btn" data-name="${tech.name}">Detalhes</button>
+    `;
+    cardsContainer.appendChild(card);
+  });
+
+  document.querySelectorAll('.modal-btn').forEach(btn => {
+    btn.addEventListener('click', e => openModal(e.target.dataset.name));
+  });
+}
+
+// Modal
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalSummary = document.getElementById('modalSummary');
+const modalBullets = document.getElementById('modalBullets');
+const closeModal = document.getElementById('closeModal');
+
+function openModal(name) {
+  const tech = techs.find(t => t.name === name);
+  if (!tech) return;
+  modalTitle.textContent = `Quando escolher ${tech.name}?`;
+  modalSummary.textContent = tech.avoid ? `Evite em: ${tech.avoid}.` : '';
+  modalBullets.innerHTML = '';
+  if (Array.isArray(tech.choose)) {
+    tech.choose.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      modalBullets.appendChild(li);
+    });
+  }
+  modal.classList.remove('hidden');
+  modal.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden'; // Evita scroll no fundo
+  closeModal.focus();
+}
+
+// Função para fechar o modal
+function closeModalFunc() {
+  modal.classList.add('hidden');
+  modal.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+closeModal.addEventListener('click', closeModalFunc);
+modal.addEventListener('click', e => {
+  if (e.target === modal) closeModalFunc();
+});
+document.addEventListener('keydown', e => {
+  if (!modal.classList.contains('hidden') && e.key === 'Escape') closeModalFunc();
+});
